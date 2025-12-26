@@ -60,6 +60,24 @@ for budget 100
 python3 run_adaptive.py --budget 100 --s 30 --dl 19 --ce 7 --s1 25 --s2 15
 ```
 
+### run StackFresh baseline
+
+StackFresh is a simple stacking-based baseline that linearly combines BM25 and dense retrieval scores. To run StackFresh:
+
+for budget 50
+
+```
+python3 run_stackfresh.py --budget 50 --dl 19 --ce 4 --alpha 0.5 --beta 0.5
+```
+
+for budget 100
+
+```
+python3 run_stackfresh.py --budget 100 --dl 19 --ce 7 --alpha 0.5 --beta 0.5
+```
+
+The `--alpha` and `--beta` parameters control the weights for BM25 and dense retrieval scores respectively.
+
 ## Citation
 ```
 @article{rathee2025breaking,

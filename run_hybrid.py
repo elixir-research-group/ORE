@@ -3,6 +3,7 @@ import pyterrier_alpha as pta
 from ir_measures import nDCG, R
 from baselines.hybrid_cc import HybridCC
 from baselines.hybrid_rrf import HybridRRF
+from baselines.stackfresh import StackFresh
 from ore_hybrid import OREHybrid
 
 from pyterrier_dr import FlexIndex, TasB, TctColBert, NumpyIndex
@@ -93,6 +94,8 @@ result = pt.Experiment(
 
         retriever >> HybridCC(scorer, num_results=args.budget, df2 = tct_res,verbose=args.verbose),
 
+        retriever >> StackFresh(scorer, num_results=args.budget, df2 = tct_res, cross_enc_budget=args.ce, verbose=args.verbose),
+
         bm25_cerberus >> OREHybrid(scorer, num_results=args.budget, laff_graph = tct_graph, dense_retriever = tct_retriever,
                                                 terrier_index = existing_index, bm25_retriever = terrier_ ,cross_enc_budget=args.ce ,verbose=args.verbose)
 
@@ -103,6 +106,7 @@ result = pt.Experiment(
     names=[
         f"rrf_bm25_tct.c{args.budget}",
         f"cc_bm25_tct.c{args.budget}",
+        f"stackfresh_bm25_tct.c{args.budget}",
         f"Hybridore.c{args.budget}"
         ],
         save_dir=save_dir,
